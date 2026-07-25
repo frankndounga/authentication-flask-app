@@ -1,0 +1,33 @@
+{% extends  'base.html' %}
+
+{% block title %}Login page{% endblock title %}
+
+{% block content %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages  %}
+    <ul class="list-unstyled">
+      {% for category, message in messages %}
+      <li class="alert alert-{{ category }}" role="alert">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+<h1>Login page</h1>
+<form method="post" action="{{ url_for('login') }}">
+  <div class="mb-3">
+    <label for="username" class="form-label">Username:</label>
+    <input type="text" class="form-control" id="username" name="username">
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Email address: </label>
+    <input type="email" class="form-control" id="exampleInputEmail1" name="email" aria-describedby="emailHelp">
+    <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Password: </label>
+    <input type="password" class="form-control" id="exampleInputPassword1" name="password">
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+<p>Do not have an account, got to signup page <a href="{{  url_for('register') }}">here</a></p>
+{% endblock content %}

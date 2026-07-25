@@ -1,0 +1,11 @@
+services:
+  db:
+    image: mysql:latest
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpassword
+      - MYSQL_USER=flaskuser
+      - MYSQL_PASSWORD=flaskuserpass
+      - MYSQL_DATABASE=flaskdb
+
+    ports:
+      - "3307:3306"
